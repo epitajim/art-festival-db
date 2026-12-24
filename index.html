@@ -4,7 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>小規模地域芸術祭データベース — 経営芸術総合研究所</title>
-<meta name="description" content="日本・台湾・韓国・東南アジアの小規模・地域密着型芸術祭70件(終了事例を含む)を横断的にまとめたデータベース。場所・予算・アーティスト数・開催間隔・連絡先・特徴を収録。経営芸術総合研究所のリサーチプロジェクト。">
+<meta name="description" content="日本・台湾・韓国・東南アジアの小規模・地域密着型芸術祭70件(終了・休止事例を含む)を横断的にまとめたデータベース。初回年・持続年数・開催回数・場所・運営・連絡先を収録し、スライダーと年表で絞り込み可能。経営芸術総合研究所のリサーチプロジェクト。">
+<link rel="canonical" href="https://www.keieiart.com/art-festival-db/">
+<meta property="og:title" content="小規模地域芸術祭データベース — 経営芸術総合研究所">
+<meta property="og:description" content="日本・台湾・韓国・東南アジアの小規模地域芸術祭70件(終了・休止事例を含む)。持続年数・開催回数で絞り込める検索型データベース。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.keieiart.com/art-festival-db/">
+<meta property="og:site_name" content="経営芸術総合研究所">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"小規模地域芸術祭データベース","alternateName":"Small Regional Art Festival Database","description":"日本・台湾・韓国・東南アジアの小規模・地域密着型芸術祭70件(終了・休止事例を含む)を横断調査したデータベース。各祭の初回年・開催回数・持続年数・開催地・運営主体・特徴・出典を収録。","url":"https://www.keieiart.com/art-festival-db/","inLanguage":"ja","dateModified":"2026-12-24","creator":{"@type":"Organization","name":"経営芸術総合研究所","url":"https://www.keieiart.com/"},"spatialCoverage":["日本","台湾","韓国","東南アジア"],"keywords":["芸術祭","アートプロジェクト","地域芸術祭","トリエンナーレ","ビエンナーレ","アーティスト・イン・レジデンス","地域アート"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
@@ -48,7 +59,9 @@ header.site .lede .meta{color:var(--sub);font-size:13px}
 .sliderrow input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--accent);border-radius:50%;cursor:pointer;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--accent)}
 .sliderrow .val{font-size:13px;min-width:7.5em}
 .sliderrow .val b{font-family:"Shippori Mincho",serif;font-size:16px}
-.viewtoggle{display:flex;gap:0;margin-left:12px}
+.sliderrow .yr2{margin-left:8px}
+.filterbtn{display:none}
+.viewtoggle{display:flex;gap:0;margin-left:4px}
 .viewtoggle button{border:1px solid var(--line);background:var(--bg);color:var(--sub);padding:5px 14px;font-size:13px;cursor:pointer;font-family:inherit}
 .viewtoggle button+button{border-left:none}
 .viewtoggle button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -69,6 +82,12 @@ header.site .lede .meta{color:var(--sub);font-size:13px}
 .tl-bar.paused{background:var(--warn)}
 .tl-bar.approx{opacity:.55}
 .tl-unknown{font-size:12.5px;color:var(--sub);margin-top:16px;border-top:1px dashed var(--line);padding-top:10px}
+/* survival curve */
+#survival{display:none;max-width:860px}
+#survival .sv-note{font-size:12.5px;color:var(--sub);margin-top:14px;line-height:1.8}
+#survival .sv-headline{font-size:13.5px;margin:4px 0 10px}
+#survival .sv-headline b{font-family:"Shippori Mincho",serif;font-size:20px;color:var(--accent)}
+#svPlot svg{width:100%;height:auto;display:block}
 #tl-tip{position:fixed;display:none;background:var(--ink);color:var(--bg);font-size:12px;padding:6px 10px;border-radius:4px;pointer-events:none;z-index:20;max-width:280px;line-height:1.5}
 main{padding:28px 0 40px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
@@ -106,6 +125,25 @@ footer.site .credit b{font-family:"Shippori Mincho",serif;font-weight:600;letter
   header.site h1{font-size:24px}
   .stat{padding:10px 14px}
 }
+@media (max-width:720px){
+  .controls{padding:10px 0 8px}
+  .controls .row{gap:6px;margin-bottom:6px}
+  #q{min-width:0;flex:1;max-width:none;padding:8px 10px}
+  .filterbtn{display:inline-block}
+  .filterbtn.active{border-color:var(--accent);color:var(--accent)}
+  #count{flex-basis:100%;margin-left:0;font-size:12px;order:9}
+  #filterPanel{display:none;border-top:1px dashed var(--line);padding-top:8px}
+  .controls.open #filterPanel{display:block}
+  .controls.open .filterbtn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .chipbtn{padding:4px 11px;font-size:12.5px}
+  .controls label.head{min-width:100%;margin-bottom:-2px}
+  .sliderrow{flex-wrap:wrap}
+  .sliderrow input[type=range]{flex:1;width:auto;min-width:120px}
+  .sliderrow .val{min-width:6em;font-size:12px}
+  .sliderrow .yr2{margin-left:0}
+  .tl-name{width:120px;flex-basis:120px;font-size:11px}
+  .tl-name .rg{display:none}
+}
 </style>
 </head>
 <body>
@@ -122,18 +160,21 @@ footer.site .credit b{font-family:"Shippori Mincho",serif;font-weight:600;letter
   <div class="wrap">
     <div class="row">
       <input id="q" type="search" placeholder="検索(名称・場所・特徴・運営主体…)">
+      <button id="filterToggle" class="chipbtn filterbtn" aria-expanded="false">絞り込み ▾</button>
+      <span class="viewtoggle"><button id="btnCards" class="on">カード</button><button id="btnTl">年表</button><button id="btnSv">生存曲線</button></span>
       <span id="count"></span>
     </div>
-    <div class="row"><label class="head">地域</label><span id="catChips"></span></div>
-    <div class="row"><label class="head">開催間隔</label><span id="intChips"></span></div>
-    <div class="row"><label class="head">タグ</label><span id="tagChips"></span></div>
-    <div class="row sliderrow"><label class="head">持続年数</label>
-      <input type="range" id="yrSlider" min="0" max="30" step="1" value="0" aria-label="持続年数の下限">
-      <span class="val" id="yrVal">指定なし</span>
-      <label class="head" style="margin-left:8px">開催回数</label>
-      <input type="range" id="edSlider" min="0" max="15" step="1" value="0" aria-label="開催回数の下限">
-      <span class="val" id="edVal">指定なし</span>
-      <span class="viewtoggle"><button id="btnCards" class="on">カード</button><button id="btnTl">年表</button></span>
+    <div id="filterPanel">
+      <div class="row"><label class="head">地域</label><span id="catChips"></span></div>
+      <div class="row"><label class="head">開催間隔</label><span id="intChips"></span></div>
+      <div class="row"><label class="head">タグ</label><span id="tagChips"></span></div>
+      <div class="row sliderrow"><label class="head">持続年数</label>
+        <input type="range" id="yrSlider" min="0" max="30" step="1" value="0" aria-label="持続年数の下限">
+        <span class="val" id="yrVal">指定なし</span>
+        <label class="head yr2">開催回数</label>
+        <input type="range" id="edSlider" min="0" max="15" step="1" value="0" aria-label="開催回数の下限">
+        <span class="val" id="edVal">指定なし</span>
+      </div>
     </div>
   </div>
 </div>
@@ -152,6 +193,11 @@ footer.site .credit b{font-family:"Shippori Mincho",serif;font-weight:600;letter
       <div id="tlRows"></div>
       <div class="tl-unknown" id="tlUnknown"></div>
     </div>
+    <div id="survival">
+      <p class="sv-headline">10年目まで続く祭は <b id="svTen">—</b>(初回年が判明している収録事例から推定)</p>
+      <div id="svPlot"></div>
+      <p class="sv-note" id="svNote"></p>
+    </div>
     <div id="tl-tip"></div>
     <div class="empty" id="empty" style="display:none">条件に一致する芸術祭がありません</div>
 
@@ -164,6 +210,8 @@ footer.site .credit b{font-family:"Shippori Mincho",serif;font-weight:600;letter
         <li><b>性格が異なる</b>: 県民文化祭型(佐賀さいこうアート等)、美術館連携型(AOMORI GOKAN)、大都市の国家級ビエンナーレ(シンガポール・ビエンナーレ、バンコク・アート・ビエンナーレ、ジャカルタ・ビエンナーレ、台北ビエンナーレ、光州・釜山ビエンナーレ等)</li>
         <li><b>終了・休止事例(次回更新で収録予定・調査中)</b>: 鳥取藝住祭 / いちはらアート×ミックス(「百年後芸術祭」へ移行)/ MIND TRAIL 奥大和 / 鉄工島フェス / Art Normal(タイ)/ Escolta Block Festival(マニラ)/ Beyond Pressure(ミャンマー)/ 統営国際トリエンナーレ・蔚山TEAF(韓国)ほか——旧方針では「収録外」としていた終了・休止事例は、新方針では本収録の対象です。詳細調査のうえ順次追加します。</li>
       </ul>
+      <h2>関連資料: 博士論文(冊子版)の頒布</h2>
+      <p>本データベースの「規模ではなく持続を見る」という視点は、運営者(田島悠史)の博士論文『小規模地域アートイベントの有用性と持続性に関する研究』(慶應義塾大学、2015年)から続くものです。冊子版をみなとメディアミュージアム(MMM)にて5,000円で頒布しています。<a href="https://minato-media-museum.com/support/" target="_blank" rel="noopener">購入のご案内はこちら(MMM)</a>。オンライン決済ページは準備中です。</p>
       <h2>予算について</h2>
       <p>このクラスの芸術祭では予算はほとんど公開されていません。具体額が判明したのは、宗像みあれ芸術祭(総額約1,000万円+クラファン152万円)、中之条ビエンナーレ初期(補助金320万〜650万円)、桃園地景藝術節(年平均約2.5億円=規模超過の参考値)など少数です。傍証としては、自治体予算書・議会資料、文化庁/芸文振・アーツカウンシルの助成採択、クラウドファンディング実績、公募要項の作家支援金額(例: 馬祖=最高100万台湾元/作品、東海岸=50万台湾元/組、關渡=8万台湾元/名、MMM=5万円/組)が手がかりになります。</p>
     </section>
@@ -267,13 +315,15 @@ function render(){
     }
     return true;
   });
-  const showCards=state.view==="cards";
-  document.getElementById("grid").style.display=showCards?"grid":"none";
-  document.getElementById("timeline").style.display=showCards?"none":"block";
-  if(showCards){ document.getElementById("grid").innerHTML=out.map(card).join(""); }
-  else{ renderTimeline(out); }
-  document.getElementById("empty").style.display=out.length?"none":"block";
+  document.getElementById("grid").style.display=state.view==="cards"?"grid":"none";
+  document.getElementById("timeline").style.display=state.view==="tl"?"block":"none";
+  document.getElementById("survival").style.display=state.view==="sv"?"block":"none";
+  if(state.view==="cards"){ document.getElementById("grid").innerHTML=out.map(card).join(""); }
+  else if(state.view==="tl"){ renderTimeline(out); }
+  else{ renderSurvival(); }
+  document.getElementById("empty").style.display=(out.length||state.view==="sv")?"none":"block";
   document.getElementById("count").textContent=`${out.length} / ${DATA.length} 件`+(unknownDropped?`(初回年・回数不明の${unknownDropped}件を除外中)`:"");
+  if(typeof updateFilterBtn==="function") updateFilterBtn();
 }
 
 function renderTimeline(out){
@@ -298,6 +348,64 @@ function renderTimeline(out){
   document.getElementById("tlUnknown").textContent=unknown.length?`初回年不明のため年表に表示していないもの: ${unknown.map(d=>d.name).join("、")}`:"";
 }
 
+let svDone=false;
+function renderSurvival(){
+  if(svDone) return;
+  svDone=true;
+  const cases=DATA.filter(d=>d.first).map(d=>{
+    const ev=d.kind!=="active";
+    const t=ev?Math.max(1,(d.lastHeld||d.first)-d.first+1):Math.max(1,CUR-d.first);
+    return {t,ev,name:d.name,status:d.status};
+  });
+  const n=cases.length, nEv=cases.filter(c=>c.ev).length;
+  // Kaplan-Meier
+  const times=[...new Set(cases.filter(c=>c.ev).map(c=>c.t))].sort((a,b)=>a-b);
+  let S=1; const steps=[{t:0,S:1,names:[]}];
+  times.forEach(t=>{
+    const atRisk=cases.filter(c=>c.t>=t).length;
+    const evs=cases.filter(c=>c.ev&&c.t===t);
+    S*= (1-evs.length/atRisk);
+    steps.push({t,S,names:evs.map(e=>e.name)});
+  });
+  // S at year 10
+  let s10=1; steps.forEach(st=>{ if(st.t<=10) s10=st.S; });
+  document.getElementById("svTen").textContent=`約${Math.round(s10*100)}%`;
+  // plot: cap x-axis where curve flattens, min 20
+  const lastEv=times.length?times[times.length-1]:10;
+  const maxT=Math.max(20,lastEv+3);
+  const W=900,H=360,ml=56,mr=20,mt=16,mb=46;
+  const px=t=>ml+(W-ml-mr)*Math.min(t,maxT)/maxT;
+  const py=v=>mt+(H-mt-mb)*(1-v);
+  let g="";
+  for(let v=0;v<=1.0001;v+=0.25){
+    g+=`<line x1="${ml}" y1="${py(v)}" x2="${W-mr}" y2="${py(v)}" stroke="#e4e4e4" stroke-width="1"/>`;
+    g+=`<text x="${ml-8}" y="${py(v)+4}" text-anchor="end" font-size="12" fill="#6b6b6b">${Math.round(v*100)}%</text>`;
+  }
+  for(let t=0;t<=maxT;t+=5){
+    g+=`<line x1="${px(t)}" y1="${py(1)}" x2="${px(t)}" y2="${py(0)}" stroke="#e4e4e4" stroke-width="${t?1:1}" opacity="${t?0.6:1}"/>`;
+    g+=`<text x="${px(t)}" y="${H-mb+18}" text-anchor="middle" font-size="12" fill="#6b6b6b">${t}</text>`;
+  }
+  g+=`<text x="${(ml+W-mr)/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="#6b6b6b">年目</text>`;
+  // step path
+  let path=`M ${px(0)} ${py(1)}`;
+  let prevS=1;
+  steps.slice(1).forEach(st=>{
+    path+=` L ${px(st.t)} ${py(prevS)} L ${px(st.t)} ${py(st.S)}`;
+    prevS=st.S;
+  });
+  path+=` L ${px(maxT)} ${py(prevS)}`;
+  g+=`<path d="${path}" fill="none" stroke="#db1f26" stroke-width="2.5" stroke-linejoin="round"/>`;
+  // hover targets + drop labels
+  steps.slice(1).forEach(st=>{
+    const txt=`${st.t}年目で終了・休止: ${st.names.join("、")}|継続率 ${Math.round(st.S*1000)/10}%`;
+    g+=`<rect x="${px(st.t)-9}" y="${mt}" width="18" height="${H-mt-mb}" fill="transparent" class="tl-bar" data-tip="${txt.replace(/"/g,"&quot;")}" style="cursor:pointer"/>`;
+    g+=`<circle cx="${px(st.t)}" cy="${py(st.S)}" r="3.5" fill="#db1f26"/>`;
+  });
+  document.getElementById("svPlot").innerHTML=
+    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="開催年数ごとの継続率を示す生存曲線">${g}</svg>`;
+  document.getElementById("svNote").textContent=
+    `生存曲線(Kaplan–Meier法)による推定。初回年が判明している${n}件を対象に、各年次まで続いた祭の割合を描く。継続中の祭は「まだ終わっていない」観測(打ち切り)として扱い、終了・休止(${nEv}件)の時点で曲線が下がる。点にカーソルを合わせると該当する祭が表示される。終了・休止事例の収録は追補中のため、この曲線は暫定であり、事例の追加とともに形は変わる(現状は捕捉できた終了事例が少ないぶん、楽観的に出やすい)。検索・絞り込み条件はこのビューには適用されない。`;
+}
 const tip=document.getElementById("tl-tip");
 document.addEventListener("mousemove",e=>{
   const b=e.target.closest(".tl-bar");
@@ -348,8 +456,25 @@ document.getElementById("edSlider").addEventListener("input",e=>{
   document.getElementById("edVal").innerHTML=state.minEd?`<b>${state.minEd}${state.minEd>=15?"+":""}</b> 回以上`:"指定なし";
   render();
 });
-document.getElementById("btnCards").addEventListener("click",()=>{state.view="cards";document.getElementById("btnCards").classList.add("on");document.getElementById("btnTl").classList.remove("on");render();});
-document.getElementById("btnTl").addEventListener("click",()=>{state.view="tl";document.getElementById("btnTl").classList.add("on");document.getElementById("btnCards").classList.remove("on");render();});
+const ftBtn=document.getElementById("filterToggle");
+ftBtn.addEventListener("click",()=>{
+  const c=document.querySelector(".controls");
+  const open=c.classList.toggle("open");
+  ftBtn.setAttribute("aria-expanded",open?"true":"false");
+});
+function updateFilterBtn(){
+  const n=(state.cat?1:0)+(state.int?1:0)+(state.tag?1:0)+(state.minYr>0?1:0)+(state.minEd>0?1:0);
+  ftBtn.textContent=n?`絞り込み(${n}) ▾`:"絞り込み ▾";
+  ftBtn.classList.toggle("active",n>0);
+}
+const viewBtns={cards:"btnCards",tl:"btnTl",sv:"btnSv"};
+Object.entries(viewBtns).forEach(([v,id])=>{
+  document.getElementById(id).addEventListener("click",()=>{
+    state.view=v;
+    Object.values(viewBtns).forEach(bid=>document.getElementById(bid).classList.toggle("on",bid===id));
+    render();
+  });
+});
 stats();
 render();
 </script>
