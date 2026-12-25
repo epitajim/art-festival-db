@@ -14,7 +14,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Dataset","name":"小規模地域芸術祭データベース","alternateName":"Small Regional Art Festival Database","description":"日本・台湾・韓国・東南アジアの小規模・地域密着型芸術祭85件(終了・休止事例を含む)を横断調査したデータベース。各祭の初回年・開催回数・持続年数・開催地・運営主体・特徴・出典を収録。","url":"https://www.keieiart.com/art-festival-db/","inLanguage":"ja","dateModified":"2026-12-24","creator":{"@type":"Organization","name":"経営芸術総合研究所","url":"https://www.keieiart.com/"},"spatialCoverage":["日本","台湾","韓国","東南アジア"],"keywords":["芸術祭","アートプロジェクト","地域芸術祭","トリエンナーレ","ビエンナーレ","アーティスト・イン・レジデンス","地域アート"]}
+{"@context":"https://schema.org","@type":"Dataset","name":"小規模地域芸術祭データベース","alternateName":"Small Regional Art Festival Database","description":"日本・台湾・韓国・東南アジアの小規模・地域密着型芸術祭85件(終了・休止事例を含む)を横断調査したデータベース。各祭の初回年・開催回数・持続年数・開催地・運営主体・特徴・出典を収録。","url":"https://www.keieiart.com/art-festival-db/","inLanguage":"ja","dateModified":"2026-12-25","creator":{"@type":"Organization","name":"経営芸術総合研究所","url":"https://www.keieiart.com/"},"spatialCoverage":["日本","台湾","韓国","東南アジア"],"keywords":["芸術祭","アートプロジェクト","地域芸術祭","トリエンナーレ","ビエンナーレ","アーティスト・イン・レジデンス","地域アート"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,6 +39,10 @@ header.site h1{font-family:"Shippori Mincho",serif;font-size:34px;font-weight:60
 header.site .lede{color:var(--ink);max-width:760px;margin:0 0 28px;font-size:14.5px}
 header.site .lede .meta{color:var(--sub);font-size:13px}
 .stats{display:flex;flex-wrap:wrap;gap:0;margin:0 0 8px;border:1px solid var(--line)}
+.cta{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;font-size:13px}
+.ctabtn{display:inline-block;background:var(--accent);color:#fff;padding:9px 18px;font-weight:700;letter-spacing:.05em}
+.ctabtn:hover{text-decoration:none;opacity:.88}
+.ctanote{color:var(--sub)}
 .stat{background:var(--bg);border-right:1px solid var(--line);padding:12px 22px;text-align:center}
 .stat:last-child{border-right:none}
 .stat b{display:block;font-family:"Shippori Mincho",serif;font-size:22px;font-weight:600;line-height:1.3}
@@ -153,6 +157,7 @@ footer.site .credit b{font-family:"Shippori Mincho",serif;font-weight:600;letter
     <h1>小規模地域芸術祭データベース</h1>
     <p class="lede">日本国内から台湾・韓国・東南アジアまで、小規模・地域密着型の芸術祭を横断的にまとめたデータベースです。収録の軸は規模ではなく<b>持続</b>——各祭の初回年・開催回数・存続期間を記録し、下のスライダーで「何年以上続いたものを見るか」を自由に調整できます。小さくても長く続く祭を対象とし、長く続いたのちに幕を閉じた祭も収録しています(終了・休止事例は順次追加中)。規模(参加アーティスト数・実行委員会/NPO/コミュニティ運営)は収録条件ではなく属性として記載しています。<br><span class="meta">調査時点: 2026年7月、終了・休止事例の追補: 2026年8月(情報は各出典に基づく。初回年に「約」とあるものは記述からの推定。予算は非公開の場合が多く、判明した断片のみ記載)</span></p>
     <div class="stats" id="stats"></div>
+    <p class="cta"><a class="ctabtn" href="https://note.com/epitajim/n/n221353e51910" target="_blank" rel="noopener">博士論文のPDF版をnoteで購入する(5,000円)</a><span class="ctanote">このデータベースの土台になった博士論文(慶應義塾大学、2015年)の全文180ページです。</span></p>
   </div>
 </header>
 
@@ -210,8 +215,8 @@ footer.site .credit b{font-family:"Shippori Mincho",serif;font-weight:600;letter
         <li><b>性格が異なる</b>: 県民文化祭型(佐賀さいこうアート等)、美術館連携型(AOMORI GOKAN)、大都市の国家級ビエンナーレ(シンガポール・ビエンナーレ、バンコク・アート・ビエンナーレ、ジャカルタ・ビエンナーレ、台北ビエンナーレ、光州・釜山ビエンナーレ等)</li>
         <li><b>終了・休止事例(調査中・今後追加予定)</b>: いちはらアート×ミックス(「百年後芸術祭」へ移行・規模の扱い検討中)/ 西米良芸術祭(宮崎・記録追跡中)/ ポーランド芸術祭(京都・性格検討中)/ Art Normal(タイ)/ Escolta Block Festival(マニラ)/ Beyond Pressure(ミャンマー)/ 統営国際トリエンナーレ・蔚山TEAF(韓国)ほか。終了・休止した祭はウェブ上の記録自体が消えやすく、捕捉できた事例から順次収録しています。年に「暫定」とあるものは出典の再確認を予定しています。</li>
       </ul>
-      <h2>関連資料: 博士論文(冊子版)の頒布</h2>
-      <p>本データベースの「規模ではなく持続を見る」という視点は、運営者(田島悠史)の博士論文『小規模地域アートイベントの有用性と持続性に関する研究』(慶應義塾大学、2015年)から続くものです。冊子版をみなとメディアミュージアム(MMM)にて5,000円で頒布しています。<a href="https://minato-media-museum.com/support/" target="_blank" rel="noopener">購入のご案内はこちら(MMM)</a>。オンライン決済ページは準備中です。</p>
+      <h2>関連資料: 博士論文の頒布(PDF版・冊子版)</h2>
+      <p>本データベースの、規模ではなく持続を見るという視点は、運営者(田島悠史)の博士論文『小規模地域アートイベントの有用性と持続性に関する研究：みなとメディアミュージアムを事例として』(慶應義塾大学、博士(政策・メディア)、2015年2月学位授与)から続くものです。PDF版(全180ページ、3ファイル)は<a href="https://note.com/epitajim/n/n221353e51910" target="_blank" rel="noopener">noteの記事</a>で5,000円で頒布しています。購入すると、記事の末尾からダウンロードできます。冊子版は、みなとメディアミュージアム(MMM)の会場で同じ5,000円で頒布しています(<a href="https://minato-media-museum.com/support/" target="_blank" rel="noopener">MMMのご案内</a>)。</p>
       <h2>予算について</h2>
       <p>このクラスの芸術祭では予算はほとんど公開されていません。具体額が判明したのは、宗像みあれ芸術祭(総額約1,000万円+クラファン152万円)、中之条ビエンナーレ初期(補助金320万〜650万円)、桃園地景藝術節(年平均約2.5億円=規模超過の参考値)など少数です。傍証としては、自治体予算書・議会資料、文化庁/芸文振・アーツカウンシルの助成採択、クラウドファンディング実績、公募要項の作家支援金額(例: 馬祖=最高100万台湾元/作品、東海岸=50万台湾元/組、關渡=8万台湾元/名、MMM=5万円/組)が手がかりになります。</p>
     </section>
